@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html>
+
+
+<head>
+
+
+<meta charset="UTF-8">
+
+
+<title>Game Portal</title>
+
+
+<style>
+
+
+body{
+
+background:#0b0b0b;
+
+color:white;
+
+font-family:Arial;
+
+margin:0;
+
+}
+
+
+nav{
+
+background:#111;
+
+padding:15px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+margin-left:15px;
+
+}
+
+
+header{
+
+text-align:center;
+
+padding:30px;
+
+}
+
+
+#search{
+
+width:60%;
+
+max-width:500px;
+
+padding:12px;
+
+border-radius:8px;
+
+border:none;
+
+font-size:16px;
+
+}
+
+
+.games{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+
+gap:20px;
+
+padding:20px;
+
+}
+
+
+.game{
+
+background:#1a1a1a;
+
+border-radius:10px;
+
+padding:10px;
+
+}
+
+
+.game iframe{
+
+width:100%;
+
+height:160px;
+
+border:none;
+
+border-radius:6px;
+
+}
+
+
+.game h3{
+
+font-size:16px;
+
+margin:6px 0;
+
+}
+
+
+.ad{
+
+height:90px;
+
+background:#222;
+
+margin:20px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+color:#aaa;
+
+}
+
+
+footer{
+
+background:#111;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+
+section{
+
+padding:40px;
+
+text-align:center;
+
+}
+
+
+button{
+
+padding:10px 20px;
+
+border:none;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+
+<div>
+
+
+<b>Game Portal</b>
+
+
+</div>
+
+
+<div>
+
+
+<a href="#games">Games</a>
+
+<a href="#about">About</a>
+
+<a href="#request">More Games</a>
+
+
+</div>
+
+
+</nav>
+
+
+<header>
+
+
+<h1>Play Free Browser Games</h1>
+
+
+<input id="search" placeholder="Search games...">
+
+
+</header>
+
+
+<div class="ad">
+
+
+Ad Space (Insert AdSense here)
+
+
+</div>
+
+
+<div id="games" class="games">
+
+
+</div>
+
+
+<div class="ad">
+
+
+Ad Space
+
+
+</div>
+
+
+<div id="gamePlayer" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:black;z-index:9999;">
+
+
+<div style="position:absolute;top:10px;right:20px;font-size:30px;cursor:pointer;color:white;" onclick="closeGame()">✖</div>
+
+
+<iframe id="playerFrame" style="width:100%;height:100%;border:none;"></iframe>
+
+
+</div>
+
+
+<section id="about">
+
+
+<h2>About</h2>
+
+
+<p>
+
+This site hosts thousands of free browser games you can play instantly.
+
+</p>
+
+
+</section>
+
+
+<section id="request">
+
+
+<h2>Want More Games?</h2>
+
+
+<form>
+
+
+<input placeholder="Game name" style="padding:10px;margin:5px">
+
+
+<input placeholder="Game link" style="padding:10px;margin:5px">
+
+
+<br>
+
+
+<button>Submit</button>
+
+
+</form>
+
+
+</section>
+
+
+<footer>
+
+
+Game Portal
+
+
+</footer>
+
+
+<script>
+
+
+const games = [
+
+
+{name:"10 Minutes Till Dawn", url:"games/cl10minutestildawn.html"},
+
+
+{name:"10 Bullets", url:"games/cl10bullets.html"},
+
+
+{name:"100 Rooms Of Enemies", url:"games/cl100RoomsOfEnemies.html"},
+
+
+{name:"12 MiniBattles", url:"games/cl12minibattles.html"},
+
+
+{name:"1v1 LOL", url:"games/cl1v1lol.html"},
+
+
+{name:"2048", url:"games/cl2048.html"},
+
+
+{name:"A Dark Room", url:"games/cladarkroom.html"},
+
+
+{name:"Achievement Unlocked", url:"games/clachievementunlocked.html"},
+
+
+{name:"Age Of War", url:"games/clageofwar.html"},
+
+
+{name:"Alien Hominid", url:"games/clalienhominid.html"}
+
+
+]
+
+
+const container = document.getElementById("games")
+
+
+function loadGames(list){
+
+
+container.innerHTML=""
+
+
+list.forEach(game=>{
+
+
+let box=document.createElement("div")
+
+
+box.className="game"
+
+
+box.innerHTML="<h3>"+game.name+"</h3>"
+
+
+box.onclick=()=>openGame(game.url)
+
+
+container.appendChild(box)
+
+
+})
+
+
+}
+
+
+function openGame(url){
+
+
+document.getElementById("gamePlayer").style.display="block"
+
+
+document.getElementById("playerFrame").src=url
+
+
+}
+
+
+function closeGame(){
+
+
+document.getElementById("gamePlayer").style.display="none"
+
+
+document.getElementById("playerFrame").src=""
+
+
+}
+
+
+loadGames(games)
+
+
+document.getElementById("search").addEventListener("input",function(){
+
+
+let term=this.value.toLowerCase()
+
+
+let filtered=games.filter(g=>g.name.toLowerCase().includes(term))
+
+
+loadGames(filtered)
+
+
+})
+
+
+
+
+// Lazy load more games if the list grows large
+
+
+function addMoreGames(){
+
+
+const extraGames = [
+
+
+{name:"Basketball Stars", url:"games/clbasketballstars.html"},
+
+
+{name:"BitLife", url:"games/clbitlife.html"},
+
+
+{name:"Block Blast", url:"games/clblockblast.html"},
+
+
+{name:"Cookie Clicker", url:"games/clcookieclicker.html"},
+
+
+{name:"Crossy Road", url:"games/clcrossyroad.html"},
+
+
+{name:"Drift Boss", url:"games/cldriftboss.html"},
+
+
+{name:"Eggy Car", url:"games/cleggycar.html"},
+
+
+{name:"Geometry Dash", url:"games/clgeometrydash.html"},
+
+
+{name:"Moto X3M", url:"games/clmotox3m.html"},
+
+
+{name:"Run 3", url:"games/clrun3.html"}
+
+
+]
+
+
+extraGames.forEach(g=>games.push(g))
+
+
+}
+
+
+addMoreGames()
+
+
+loadGames(games)
+
+
+</script>
+
+
+</body>
+
+
+</html>
+
+
+<script>
+
+
+// LIST OF GAME FILES
+
+// Add all your game filenames here
+
+
+const gameFiles = [games
+
+
+"cl10minutestildawn.html",
+
+"cl10bullets.html",
+
+"cl100RoomsOfEnemies.html",
+
+"cl12minibattles.html",
+
+"cl1v1lol.html",
+
+"cl2048.html",
+
+"cladarkroom.html",
+
+"clachievementunlocked.html",
+
+"clageofwar.html",
+
+"clalienhominid.html"
+
+
+]
+
+
+// Convert filename to readable title
+
+
+function formatTitle(file){
+
+
+let name = file.replace(".html","")
+
+
+name = name.replace("cl","")
+
+
+name = name.replace(/([A-Z])/g," $1")
+
+
+return name.trim()
+
+
+}
+
+
+// Generate game boxes
+
+
+function generateGames(){
+
+
+gameFiles.forEach(file=>{
+
+
+let title = formatTitle(file)
+
+
+let box = document.createElement("div")
+
+
+box.className="game"
+
+
+box.innerHTML="<h3>"+title+"</h3>"
+
+
+box.onclick=()=>openGame("games/"+file)
+
+
+container.appendChild(box)
+
+
+})
+
+
+}
+
+
+generateGames()
+
+
+</script>
